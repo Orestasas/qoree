@@ -41,15 +41,6 @@ const MARKET_API = {
 };
 const GATE_FROM = 1714521600;   // 2024-05-01 00:00 UTC; Gate.io's first QUBIC/USDT candle is 2024-05-09
 const GATE_WINDOW_DAYS = 900;   // Gate.io returns at most 1,000 candles per request
-// BPP-9000's calls on Bitcoin's next hour (Tools): each epoch's overview from the Jetski ANN Explorer. The
-// network went live in epoch 240; its first hour closed at 13:00 UTC on 18 November 2026.
-const BPP_API = {
-  epochs: 'https://annexplorer.jetskipool.ai/api/v1/epochs',
-  overview: (epoch) => `https://annexplorer.jetskipool.ai/api/v1/epochs/${epoch}/ant-colony-overview?limit=1&offset=0`,
-  page: (epoch) => `https://annexplorer.jetskipool.ai/epochs/${epoch}`,
-};
-const BPP_FIRST_EPOCH = 240;
-const BPP_FIRST_HOUR = 1795006800;
 const LABELS_API = {
   contracts: 'https://static.qubic.org/v1/general/data/smart_contracts.json',
   exchanges: 'https://static.qubic.org/v1/general/data/exchanges.json',
@@ -117,7 +108,6 @@ const DEFAULT_PREFS = Object.freeze({
   marketData: true,       // CoinGecko price, 24h change and chart, and Gate.io's older daily prices
   labels: true,           // official static address labels
   orderBooks: false,      // QUBIC/USDT order books from Gate.io and MEXC (they'd see this device's IP address)
-  bpp: true,              // BPP-9000's Bitcoin calls from the Jetski ANN Explorer, only while its sheet is open (it sees the IP address)
   exchangeStatus: true,   // whether Gate.io has paused QUBIC deposits or withdrawals (it sees the IP address too)
   tickOffset: 10,         // qubic/wallet default; wallet-app offers 5/10/20/40
   autoLockMinutes: 10,    // encrypted mode only
@@ -149,7 +139,7 @@ const DAY_MS = 86400000;
 const DONATION_ADDRESS = 'SCSGABTBOJFGTBFQVBFFWNYLHIRCXMIJUJMHSCFRVFHGYCBHMEVWEMCCHRUH';
 const TIP_USD = [5, 10, 25];
 // balances: the accounts on screen; otherBalances: the rest, which show only in lists that read them again on opening.
-const POLL_MS = { tick: 5000, tickFast: 2000, balances: 20000, otherBalances: 120000, history: 90000, price: 60000, chart: 600000, archive: 3000, exchanges: 600000, bpp: 300000 };
+const POLL_MS = { tick: 5000, tickFast: 2000, balances: 20000, otherBalances: 120000, history: 90000, price: 60000, chart: 600000, archive: 3000, exchanges: 600000 };
 const TIMEOUT_MS = 12000;
 // The largest response read from any server (a 1,000-transaction history page is about 0.5 MB): anything bigger is
 // refused while it streams in, before it can fill memory or stall the page.

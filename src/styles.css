@@ -118,7 +118,7 @@
   --bg-behind: #cfcbc8;
   /* Activity and Tools icon colours (iOS system colours; light values here, dark below). Not semantic tokens: the
      design system has none for this. */
-  --ic-in: #34c759; --ic-out: #0088ff; --ic-move: #00c3d0; --ic-call: #cb30e0; --ic-orange: #ff8d28; --ic-indigo: #5856d6;
+  --ic-in: #34c759; --ic-out: #0088ff; --ic-move: #00c3d0; --ic-call: #cb30e0; --ic-orange: #ff8d28;
 
   /* ---- Safe areas and motion ---- */
   --st: env(safe-area-inset-top, 0px);
@@ -177,7 +177,7 @@
   --shadow-button: inset 0 -4px 5px rgba(255, 255, 255, 0.05), inset 0 -1px 1px rgba(255, 255, 255, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.15), inset 0 4px 5px rgba(255, 255, 255, 0.05), 0 8px 15px rgba(0, 0, 0, 0.02);
   --shadow-primary: inset 0 1px 1px rgba(255, 255, 255, 0.3), inset 0 -1px 1px rgba(255, 255, 255, 0.14), inset 0 -3px 5px rgba(255, 255, 255, 0.1);
   --bg-behind: #050404;
-  --ic-in: #30d158; --ic-out: #0091ff; --ic-move: #00d2e0; --ic-call: #db34f2; --ic-orange: #ff9230; --ic-indigo: #6e6cf0;
+  --ic-in: #30d158; --ic-out: #0091ff; --ic-move: #00d2e0; --ic-call: #db34f2; --ic-orange: #ff9230;
   --shadow-float: 0 24px 48px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
@@ -589,7 +589,6 @@ button.row:active { background: var(--bg-pressed-overlay); }
 .badge.err { background: var(--bg-error-subtle); color: var(--text-error); }
 .badge.warn { background: var(--bg-warning-subtle); color: var(--text-warning); }
 .badge.accent { background: var(--bg-brand-subtle); color: var(--text-brand); }
-.badge.top { background: var(--bg-brand); color: var(--text-on-brand); }
 
 /* notice: tone surface, icon + title row, body, one full-width 44px action (Notice v2) */
 .notice {
@@ -944,7 +943,6 @@ button.hero-value:active { transform: scale(0.97); transition-duration: 60ms, 0m
 .tool-icon.green { --icc: var(--ic-in); }
 .tool-icon.purple { --icc: var(--ic-call); }
 .tool-icon.teal { --icc: var(--ic-move); }
-.tool-icon.indigo { --icc: var(--ic-indigo); }
 
 /* Order books: a tile per exchange (bid in green, ask in red, spread), then the picked book's levels with running-total
    bars drawn from the right. */
@@ -970,63 +968,6 @@ button.hero-value:active { transform: scale(0.97); transition-duration: 60ms, 0m
 .book-controls-label { flex-shrink: 0; font-size: 13px; line-height: 18px; color: var(--text-secondary); }
 .book-controls .segmented { flex: 1; }
 .book-mid { padding: var(--spacing-1) var(--spacing-4); font-size: 12px; line-height: 18px; color: var(--text-secondary); text-align: center; }
-/* BPP-9000: the score, then one dot per hour (green right, red wrong, grey no call; fainter with fewer voters), the
-   hour picked, and the guide's legend and ladder */
-.bpp-score, .bpp-card { display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-4); border-radius: var(--radius-4xl); background: var(--bg-surface); border: 1px solid var(--border-default); box-shadow: var(--lift); min-width: 0; }
-.bpp-score-top { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spacing-3); }
-.bpp-score-main { display: flex; flex-direction: column; gap: var(--spacing-1); min-width: 0; }
-.bpp-score .stat-k { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-.bpp-rate { font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.bpp-score-top { position: relative; }
-.bpp-level { flex-shrink: 0; margin: 0 0 -2px; padding: 8px 0; border: 0; background: transparent; cursor: help; border-radius: var(--radius-full); }
-.bpp-level:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -4px; }
-.bpp-level .badge { display: flex; }
-.bpp-why-tip { top: calc(100% + 4px); inset-inline-end: 0; width: 248px; color: var(--text-primary); text-wrap: pretty; }
-.bpp-head-end { display: flex; align-items: center; gap: var(--spacing-3); }
-.bpp-section:empty { display: none; }
-.bpp-home .bpp-dots { margin-top: var(--spacing-1); }
-.bpp-why { font-size: 13px; line-height: 18px; color: var(--text-secondary); text-wrap: pretty; }
-.bpp-card-title { font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: -0.02em; }
-.bpp-controls { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3); }
-.bpp-controls .segmented { width: 152px; flex-shrink: 0; }
-.bpp-period { display: flex; align-items: center; gap: var(--spacing-1); min-width: 0; font-size: 13px; line-height: 18px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-.bpp-period > span { margin-inline-end: var(--spacing-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bpp-step { width: 32px; height: 32px; border-radius: var(--radius-full); background: var(--bg-element); color: var(--text-primary); }
-.bpp-step .nc-icon { width: 16px; height: 16px; }
-.bpp-step[disabled] { color: var(--text-tertiary); }
-.bpp-grid { display: grid; gap: 3px; grid-template-columns: repeat(24, minmax(0, 1fr)); padding: 2px; border-radius: var(--radius-md); touch-action: pan-y; cursor: pointer; }
-.bpp-grid.day { gap: 6px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
-.bpp-grid:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 4px; }
-.bpp-dot { aspect-ratio: 1; border-radius: 50%; background: var(--bg-element); }
-.bpp-dot.solid { --p: 100%; }
-.bpp-dot.right { background: color-mix(in srgb, var(--status-success) var(--p, 100%), transparent); }
-.bpp-dot.wrong { background: color-mix(in srgb, var(--status-error) var(--p, 100%), transparent); }
-.bpp-dot.quiet { background: color-mix(in srgb, var(--text-tertiary) 60%, transparent); }
-.bpp-dot.on { outline: 2px solid var(--text-primary); outline-offset: 1px; }
-.bpp-hint { font-size: 13px; line-height: 18px; color: var(--text-tertiary); }
-.bpp-dots { position: relative; }
-.bpp-tip { position: absolute; z-index: 2; width: 220px; max-width: 100%; display: flex; flex-direction: column; gap: var(--spacing-2); padding: var(--spacing-3); border-radius: var(--radius-2xl); background: var(--bg-surface); border: 1px solid var(--border-strong); box-shadow: 0 6px 20px rgb(0 0 0 / 0.18), 0 1px 3px rgb(0 0 0 / 0.1); font-size: 13px; line-height: 18px; pointer-events: none; }
-.bpp-tip-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-2); }
-.bpp-tip-when { display: flex; flex-direction: column; min-width: 0; font-variant-numeric: tabular-nums; }
-.bpp-tip-when b { font-weight: 500; letter-spacing: -0.02em; }
-.bpp-tip-when span { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
-.bpp-tip dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px var(--spacing-3); font-variant-numeric: tabular-nums; }
-.bpp-tip dt { color: var(--text-secondary); }
-.bpp-tip dd { margin: 0; text-align: end; }
-.bpp-key { display: flex; flex-direction: column; gap: var(--spacing-3); font-size: 15px; line-height: 20px; color: var(--text-secondary); }
-.bpp-key-row { display: flex; align-items: flex-start; gap: var(--spacing-3); }
-.bpp-key-row b { font-weight: 500; color: var(--text-primary); }
-.bpp-key .bpp-dot, .bpp-fade .bpp-dot { flex: none; width: 12px; margin-top: 4px; }
-.bpp-fade { display: flex; gap: var(--spacing-5); }
-.bpp-fade > span { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-1); font-size: 12px; line-height: 16px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-.bpp-fade .bpp-dot { margin-top: 0; }
-.bpp-ladder { gap: var(--spacing-5); }
-.bpp-rung { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: var(--spacing-3); align-items: start; }
-.bpp-rung-pct { font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.bpp-rung.base .bpp-rung-pct { color: var(--text-tertiary); }
-.bpp-rung-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-1); padding-top: 3px; }
-.bpp-rung-text p { font-size: 13px; line-height: 18px; color: var(--text-secondary); }
-.fine a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 2px; }
 
 /* Price calculator sheet */
 .calc-hero { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-1); padding: var(--spacing-2) 0 var(--spacing-6); text-align: center; }
